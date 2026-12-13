@@ -1,4 +1,4 @@
-# Switchyard
+[![Switchyard railway puzzle](board.svg)](https://avinir-nikolaev.github.io/switchyard/)
 
 **[Play in your browser](https://avinir-nikolaev.github.io/switchyard/)** · [C# rules](Yard.cs) · [Graph compiler](Program.cs) · [Replay tests](test.cjs)
 
