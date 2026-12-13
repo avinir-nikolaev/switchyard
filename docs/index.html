@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switchyard · Night shift</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1421;color:#fff5dc;font:16px system-ui;margin:0}
+main{width:min(92%,850px);margin:5vh auto}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h1{font-size:clamp(36px,7vw,62px);letter-spacing:-.06em;margin:0 0 12px}
+small,output{color:#9cd2cb;font: bold 14px monospace;letter-spacing:1px}
+button,select{background:#203549;color:inherit;border:1px solid #446078;border-radius:10px;font:600 16px system-ui;padding:11px 16px;cursor:pointer}
+button:hover,select:hover{background:#31506b}button:disabled{opacity:.44;cursor:default}
+#board{position:relative;margin:20px 0;background:radial-gradient(#284357 1px,transparent 1px) 0 0/17px 17px,#122336;border:1px solid #344d60;border-radius:22px}
+svg{display:block;width:100%}.stop{position:absolute;transform:translate(-50%,-50%);width:11%;aspect-ratio:1;padding:0;border-radius:28%;font-size:clamp(16px,4vw,32px);border:2px dashed var(--ink);color:var(--ink);background:#122336}
+.loaded,.loaded:hover{background:var(--color);color:#101b2b;border:3px solid #ffffff60;box-shadow:0 5px 0 #071320}
+.selected{outline:3px solid white;outline-offset:4px}
+.open{background:#36554d;border:2px solid #9af5c4}
+#hint{background:#ffe099;color:#17263b}p{line-height:1.5;color:#c0d2df}footer{margin-top:24px}a{color:#9cd2cb}
+@media(max-width:510px){button,select{padding:10px}main{margin:3vh auto}#board{padding:0}nav{justify-content:start}}
+</style>
+<main>
+<small>RAIL OPERATIONS &nbsp; / &nbsp; NIGHT SHIFT</small>
+<header><h1>Switchyard</h1><select aria-label="Shift" id="level"><option>01 · First light</option><option>02 · Cross traffic</option><option>03 · Last service</option></select></header>
+<p>Park A on the left, B at the top and C on the right. Select a train, then a connected empty stop. The lower siding gives you room to pass.</p>
+<header><output id="score"></output><output id="status" aria-live="polite"></output></header>
+<div id="board"><svg viewBox="0 0 700 360" aria-hidden="true"></svg></div>
+<nav><button id="undo">Undo</button><button id="reset">Restart</button><button id="replay">Replay</button><button id="hint">Hint</button></nav>
+<footer><small>A ← LEFT &nbsp; B ↑ TOP &nbsp; C → RIGHT</small><a href="https://github.com/avinir-nikolaev/switchyard">C# source ↗</a></footer>
+</main>
+<script src="yard.js"></script><script src="session.js"></script><script src="view.js"></script></html>
